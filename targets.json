@@ -1,0 +1,471 @@
+{
+  "baseUrl": "http://localhost:3100",
+  "format": "1",
+  "outDir": "screenshots",
+  "targets": [
+    {
+      "module": "01-Public",
+      "name": "Halaman Landing / Beranda Utama",
+      "route": "/",
+      "role": "Public",
+      "waitForSelector": ".hero, .brand, .grid"
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Masuk (Login Modal)",
+      "route": "/",
+      "role": "Public",
+      "isOverlay": true,
+      "clickSelector": "button.btn.small.primary",
+      "waitForSelector": ".modal, [role=\"dialog\"], input[name=\"email\"]",
+      "waitMs": 600
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Daftar Akun Baru (Register Modal)",
+      "route": "/",
+      "role": "Public",
+      "isOverlay": true,
+      "evaluate": "\n          const mBtn = document.querySelector('button.btn.small.primary');\n          if (mBtn) mBtn.click();\n          await new Promise(r => setTimeout(r, 300));\n          const btns = Array.from(document.querySelectorAll('.auth-links button, .modal button'));\n          const reg = btns.find(b => b.textContent.includes('Daftar'));\n          if (reg) reg.click();\n        ",
+      "waitForSelector": ".modal, [role=\"dialog\"], input[name=\"name\"]",
+      "waitMs": 600
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Lupa Kata Sandi (Forgot Password Modal)",
+      "route": "/",
+      "role": "Public",
+      "isOverlay": true,
+      "evaluate": "\n          const mBtn = document.querySelector('button.btn.small.primary');\n          if (mBtn) mBtn.click();\n          await new Promise(r => setTimeout(r, 300));\n          const btns = Array.from(document.querySelectorAll('.auth-links button, .modal button'));\n          const forgot = btns.find(b => b.textContent.includes('Lupa'));\n          if (forgot) forgot.click();\n        ",
+      "waitForSelector": ".modal, [role=\"dialog\"], input[name=\"email\"]",
+      "waitMs": 600
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Atur Ulang Kata Sandi",
+      "route": "/reset-password",
+      "role": "Public",
+      "isOverlay": true,
+      "waitForSelector": "form, input[type=\"password\"]",
+      "waitMs": 500
+    },
+    {
+      "module": "01-Public",
+      "name": "Katalog Seluruh Produk",
+      "route": "/produk",
+      "role": "Public",
+      "waitForSelector": ".product-grid, .product-card, .grid"
+    },
+    {
+      "module": "01-Public",
+      "name": "Detail Produk Headphone Wireless Studio Pro",
+      "route": "/produk/headphone-wireless-studio-pro",
+      "role": "Public",
+      "waitForSelector": ".product-detail, h1, .btn.primary"
+    },
+    {
+      "module": "01-Public",
+      "name": "Detail Produk Sneakers Everyday Classic",
+      "route": "/produk/sneakers-everyday-classic",
+      "role": "Public",
+      "waitForSelector": ".product-detail, h1, .btn.primary"
+    },
+    {
+      "module": "01-Public",
+      "name": "Direktori Mitra Toko Pilihan",
+      "route": "/toko",
+      "role": "Public",
+      "waitForSelector": ".store-grid, .store-card, .grid"
+    },
+    {
+      "module": "01-Public",
+      "name": "Profil Toko Mitra Nusa Tech",
+      "route": "/toko/nusa-tech",
+      "role": "Public",
+      "waitForSelector": ".store-profile, .store-heading, .product-grid, h1"
+    },
+    {
+      "module": "01-Public",
+      "name": "Pusat Bantuan & FAQ",
+      "route": "/bantuan",
+      "role": "Public",
+      "waitForSelector": ".faq-list, .support-form, h1, main"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Profil Akun Pelanggan",
+      "route": "/akun",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "GR0oxlsmonUAqixkv03vvz2OZljrxBNb37lLc1Z0pRtA03wpnlsdRevkkQTFLWae",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".account-layout, .account-menu, h1"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Riwayat Pesanan Pelanggan",
+      "route": "/pesanan",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "GR0oxlsmonUAqixkv03vvz2OZljrxBNb37lLc1Z0pRtA03wpnlsdRevkkQTFLWae",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".order-list, .order-card, .empty-state, h1"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Wishlist Pelanggan",
+      "route": "/wishlist",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "GR0oxlsmonUAqixkv03vvz2OZljrxBNb37lLc1Z0pRtA03wpnlsdRevkkQTFLWae",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".wishlist-grid, .product-card, .empty-state, h1"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Keranjang Belanja",
+      "route": "/keranjang",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "GR0oxlsmonUAqixkv03vvz2OZljrxBNb37lLc1Z0pRtA03wpnlsdRevkkQTFLWae",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".cart-layout, .cart-item, .empty-state, h1"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Halaman Checkout Pesanan",
+      "route": "/checkout",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "GR0oxlsmonUAqixkv03vvz2OZljrxBNb37lLc1Z0pRtA03wpnlsdRevkkQTFLWae",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".checkout-layout, form, h1"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Formulir Pengajuan Buka Toko",
+      "route": "/buka-toko",
+      "role": "Customer",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "GR0oxlsmonUAqixkv03vvz2OZljrxBNb37lLc1Z0pRtA03wpnlsdRevkkQTFLWae",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".store-apply, form, h1"
+    },
+    {
+      "module": "03-Seller-Center",
+      "name": "Tab 1: Ringkasan Toko Penjual",
+      "route": "/seller",
+      "role": "Seller",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "iumsMy5QgANi8Qhm5Tptm5pMvXqYiDqlNVV6J9WsgLz9AAREmqiQHLVnHvbkSfLH",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".metrics, .portal-heading, h1"
+    },
+    {
+      "module": "03-Seller-Center",
+      "name": "Tab 2: Daftar Produk Toko Penjual",
+      "route": "/seller",
+      "role": "Seller",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "iumsMy5QgANi8Qhm5Tptm5pMvXqYiDqlNVV6J9WsgLz9AAREmqiQHLVnHvbkSfLH",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Produk'));\n          if (b) b.click();\n        ",
+      "waitForSelector": "table, .portal-content",
+      "waitMs": 500
+    },
+    {
+      "module": "03-Seller-Center",
+      "name": "Aksi Tab 2: Modal Tambah Produk Baru",
+      "route": "/seller",
+      "role": "Seller",
+      "isOverlay": true,
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "iumsMy5QgANi8Qhm5Tptm5pMvXqYiDqlNVV6J9WsgLz9AAREmqiQHLVnHvbkSfLH",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Produk'));\n          if (b) b.click();\n          await new Promise(r => setTimeout(r, 400));\n          const addBtn = Array.from(document.querySelectorAll('button')).find(x => x.textContent.includes('Tambah produk'));\n          if (addBtn) addBtn.click();\n        ",
+      "waitForSelector": ".modal, [role=\"dialog\"], form",
+      "waitMs": 600
+    },
+    {
+      "module": "03-Seller-Center",
+      "name": "Tab 3: Pesanan Masuk Toko Penjual",
+      "route": "/seller",
+      "role": "Seller",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "iumsMy5QgANi8Qhm5Tptm5pMvXqYiDqlNVV6J9WsgLz9AAREmqiQHLVnHvbkSfLH",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Pesanan'));\n          if (b) b.click();\n        ",
+      "waitForSelector": ".portal-content, table, .empty-state",
+      "waitMs": 500
+    },
+    {
+      "module": "03-Seller-Center",
+      "name": "Tab 4: Laporan Penjualan Penjual",
+      "route": "/seller",
+      "role": "Seller",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "iumsMy5QgANi8Qhm5Tptm5pMvXqYiDqlNVV6J9WsgLz9AAREmqiQHLVnHvbkSfLH",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Laporan'));\n          if (b) b.click();\n        ",
+      "waitForSelector": ".portal-content, .metrics, .bar-chart",
+      "waitMs": 500
+    },
+    {
+      "module": "03-Seller-Center",
+      "name": "Tab 5: Pengaturan Profil Toko Penjual",
+      "route": "/seller",
+      "role": "Seller",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "iumsMy5QgANi8Qhm5Tptm5pMvXqYiDqlNVV6J9WsgLz9AAREmqiQHLVnHvbkSfLH",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Pengaturan'));\n          if (b) b.click();\n        ",
+      "waitForSelector": "form, input[name=\"name\"], .portal-content",
+      "waitMs": 500
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Tab 1: Ringkasan Operasional Admin",
+      "route": "/admin",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "BIyqMTeWuTicWhnT2ehqdVUf9xo97DGKRXdXnsaM243DRaYZFCwKzXasspqTXLqv",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "waitForSelector": ".metrics, .portal-heading, h1"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Tab 2: Verifikasi Toko Baru",
+      "route": "/admin",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "BIyqMTeWuTicWhnT2ehqdVUf9xo97DGKRXdXnsaM243DRaYZFCwKzXasspqTXLqv",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Verifikasi'));\n          if (b) b.click();\n        ",
+      "waitForSelector": ".portal-content, table, .empty-state",
+      "waitMs": 500
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Tab 3: Manajemen Pengguna Marketplace",
+      "route": "/admin",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "BIyqMTeWuTicWhnT2ehqdVUf9xo97DGKRXdXnsaM243DRaYZFCwKzXasspqTXLqv",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Pengguna'));\n          if (b) b.click();\n        ",
+      "waitForSelector": ".portal-content, table",
+      "waitMs": 500
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Tab 4: Moderasi Produk Katalog",
+      "route": "/admin",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "BIyqMTeWuTicWhnT2ehqdVUf9xo97DGKRXdXnsaM243DRaYZFCwKzXasspqTXLqv",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Moderasi produk'));\n          if (b) b.click();\n        ",
+      "waitForSelector": ".portal-content, table",
+      "waitMs": 500
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Tab 5: Transaksi Marketplace",
+      "route": "/admin",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "BIyqMTeWuTicWhnT2ehqdVUf9xo97DGKRXdXnsaM243DRaYZFCwKzXasspqTXLqv",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Transaksi'));\n          if (b) b.click();\n        ",
+      "waitForSelector": ".portal-content, table",
+      "waitMs": 500
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Tab 6: Pengaturan Voucher & Promo",
+      "route": "/admin",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "BIyqMTeWuTicWhnT2ehqdVUf9xo97DGKRXdXnsaM243DRaYZFCwKzXasspqTXLqv",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Voucher'));\n          if (b) b.click();\n        ",
+      "waitForSelector": ".portal-content, table",
+      "waitMs": 500
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Tab 7: Manajemen Kategori Produk",
+      "route": "/admin",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "BIyqMTeWuTicWhnT2ehqdVUf9xo97DGKRXdXnsaM243DRaYZFCwKzXasspqTXLqv",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Kategori'));\n          if (b) b.click();\n        ",
+      "waitForSelector": ".portal-content, table",
+      "waitMs": 500
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Tab 8: Pengaturan Komisi Marketplace",
+      "route": "/admin",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "BIyqMTeWuTicWhnT2ehqdVUf9xo97DGKRXdXnsaM243DRaYZFCwKzXasspqTXLqv",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Komisi'));\n          if (b) b.click();\n        ",
+      "waitForSelector": ".portal-content, .store-commission, form",
+      "waitMs": 500
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Tab 9: Moderasi Ulasan Pembeli",
+      "route": "/admin",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "BIyqMTeWuTicWhnT2ehqdVUf9xo97DGKRXdXnsaM243DRaYZFCwKzXasspqTXLqv",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Moderasi ulasan'));\n          if (b) b.click();\n        ",
+      "waitForSelector": ".portal-content, table",
+      "waitMs": 500
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Tab 10: Laporan Pelanggan (Support Tickets)",
+      "route": "/admin",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "BIyqMTeWuTicWhnT2ehqdVUf9xo97DGKRXdXnsaM243DRaYZFCwKzXasspqTXLqv",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Laporan pelanggan'));\n          if (b) b.click();\n        ",
+      "waitForSelector": ".portal-content, table",
+      "waitMs": 500
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Tab 11: Audit Log Aktivitas Sistem",
+      "route": "/admin",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "shopsphere_session",
+          "value": "BIyqMTeWuTicWhnT2ehqdVUf9xo97DGKRXdXnsaM243DRaYZFCwKzXasspqTXLqv",
+          "domain": "localhost",
+          "path": "/"
+        }
+      ],
+      "evaluate": "\n          const btns = Array.from(document.querySelectorAll('.portal-sidebar nav button'));\n          const b = btns.find(x => x.textContent.includes('Audit'));\n          if (b) b.click();\n        ",
+      "waitForSelector": ".portal-content, table",
+      "waitMs": 500
+    }
+  ]
+}

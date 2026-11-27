@@ -1,0 +1,41 @@
+name: shopsphere-tests
+services:
+  database-test:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: shopsphere_test
+      MYSQL_USER: test
+      MYSQL_PASSWORD: disposable-test-only
+      MYSQL_ROOT_PASSWORD: disposable-root-only
+    tmpfs: [/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--protocol=TCP", "-h", "127.0.0.1", "-uroot", "-pdisposable-root-only"]
+      interval: 2s
+      timeout: 5s
+      retries: 40
+  concurrency:
+    image: shopsphere-backend:local
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+      - type: volume
+        source: app_vendor
+        target: /app/vendor
+    environment:
+      APP_ENV: testing
+      APP_KEY: ${APP_KEY}
+      DB_CONNECTION: mysql
+      DB_HOST: database-test
+      DB_DATABASE: shopsphere_test
+      DB_USERNAME: test
+      DB_PASSWORD: disposable-test-only
+      CACHE_STORE: array
+      QUEUE_CONNECTION: sync
+    depends_on:
+      database-test:
+        condition: service_healthy
+    command: ["php", "tests/mysql_concurrency.php"]
+volumes:
+  app_vendor:
+    external: true
+    name: shopsphere_backend_vendor

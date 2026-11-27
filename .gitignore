@@ -1,0 +1,54 @@
+# Environment
+.env
+.env*.local
+backend/.env
+backend/.env.backup
+backend/.env.production
+frontend/.env.local
+!.env.example
+
+# Dependencies
+node_modules/
+backend/vendor/
+backend/node_modules/
+frontend/node_modules/
+
+# Build & Cache
+.next/
+frontend/.next/
+.venv/
+__pycache__/
+frontend/dist/
+frontend/out/
+frontend/*.tsbuildinfo
+*.tsbuildinfo
+backend/public/build/
+backend/public/hot/
+backend/public/storage
+.phpunit.cache/
+.phpunit.result.cache
+
+# Database & Storage
+backend/storage/*.key
+backend/storage/logs/*
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/app/private/verification/*
+backend/storage/app/public/products/*
+backend/database/*.sqlite
+backend/database/*.sqlite*
+
+# Testing & Coverage
+coverage/
+test-results/
+playwright-report/
+
+# Logs, Backups & Docs
+*.log
+backups/
+AKUN_DEMO.md
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,82 @@
+name: shopsphere
+x-backend: &backend
+  build: ./backend
+  image: shopsphere-backend:local
+  working_dir: /app
+  volumes:
+    - ./backend:/app
+    - backend_vendor:/app/vendor
+  environment: &backend-env
+    APP_NAME: ShopSphere
+    APP_ENV: local
+    APP_KEY: ${APP_KEY:?Jalankan setup.ps1 terlebih dahulu}
+    APP_DEBUG: "false"
+    APP_URL: http://localhost:8000
+    FRONTEND_URL: http://localhost:3100
+    DB_CONNECTION: mysql
+    DB_HOST: database
+    DB_PORT: 3306
+    DB_DATABASE: shopsphere
+    DB_USERNAME: shopsphere
+    DB_PASSWORD: ${DB_PASSWORD:?Jalankan setup.ps1}
+    CACHE_STORE: file
+    SESSION_DRIVER: file
+    QUEUE_CONNECTION: database
+    MAIL_MAILER: smtp
+    MAIL_HOST: mail-testing
+    MAIL_PORT: 1025
+    MAIL_FROM_ADDRESS: hello@shopsphere.test
+    MAIL_FROM_NAME: ShopSphere
+    PAYMENT_SANDBOX: "true"
+    PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?Jalankan setup.ps1}
+    DEMO_PASSWORD: ${DEMO_PASSWORD:?Jalankan setup.ps1}
+    PHP_CLI_SERVER_WORKERS: 4
+  depends_on:
+    database:
+      condition: service_healthy
+services:
+  database:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: shopsphere
+      MYSQL_USER: shopsphere
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping --protocol=TCP -h 127.0.0.1 -u root --password=$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  backend:
+    <<: *backend
+    command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000", "--no-reload"]
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://localhost:8000/api/health') ? 0 : 1);"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  queue-worker:
+    <<: *backend
+    command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=90"]
+    restart: unless-stopped
+  scheduler:
+    <<: *backend
+    command: ["php", "artisan", "schedule:work"]
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    environment:
+      API_INTERNAL_URL: http://backend:8000
+    ports: ["127.0.0.1:3100:3000"]
+    depends_on:
+      backend:
+        condition: service_healthy
+  mail-testing:
+    image: axllent/mailpit:v1.27
+    ports: ["127.0.0.1:8025:8025"]
+volumes:
+  mysql_data:
+  backend_vendor:
